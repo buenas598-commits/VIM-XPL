@@ -4676,7 +4676,7 @@ B.miYo=()=>{let y={};try{y=JSON.parse(localStorage.getItem('vim61yo')||'{}');}ca
 /* tripulaciones de la computadora (si el vidrio deja ver) */
 const verV=mod=>!(window.MOD&&MOD.malla)||MOD.vidrio,mV=new T3.Matrix4(),cerca=t=>hy(t.x-cam.position.x,t.z-cam.position.z)<75,DO={};
 const dota=(u,i,o)=>DO[u+i+o]||(DO[u+i+o]=Object.assign(MANI.dota(u,i,o),{i}));
-function tripula(){if(!running)return;const U=window.SIN&&SIN.U;if(U&&verV()&&!(window.NPC&&NPC.on))for(const u in U){const t=PIE.T[u],q=U[u];if(!t||+u==PIE.TA&&!PIE.mo||!t.m||q.e===undefined||!cerca(t))continue;const mh=MANI.busca({u:'h'+u}),ah=mh?MANI.abajo({u:'h'+u}):null,fu=k=>{if(!mh||!mh.sit)return 0;const i=mh.sit.indexOf(k);return i>=0&&ah[i];};for(const k of[0,1,2])if(!fu(k))B.sienta(dota('t'+u,k,'SSEI'),t.m,'vim',k,0);}
+function tripula(){if(!running)return;const U=window.SIN&&SIN.U;if(U&&verV()&&!window.ROL)for(const u in U){const t=PIE.T[u],q=U[u];if(!t||+u==PIE.TA&&!PIE.mo||!t.m||q.e===undefined||!cerca(t))continue;const mh=MANI.busca({u:'h'+u}),ah=mh?MANI.abajo({u:'h'+u}):null,fu=k=>{if(!mh||!mh.sit)return 0;const i=mh.sit.indexOf(k);return i>=0&&ah[i];};for(const k of[0,1,2])if(!fu(k))B.sienta(dota('t'+u,k,'SSEI'),t.m,'vim',k,0);}
  for(const q of CMB.R){if(!q.e||q.e=='w'||!q.g.visible||!cerca(q.t)||!verV())continue;q.g.updateMatrixWorld();const ab=MANI.abajo(q),o=MANI.orgDe(q),mod=MANI.clave(q);for(const k of[0,1,2])if(!ab[k])B.sienta(dota(q.u,k,o),q.g.matrixWorld,mod,[1,0,2][k],0);}
  const C=window.CISC&&CISC.C;if(C&&C.e!='base'&&cerca(C.t)&&verV()&&window.CIS){CIS.updateMatrixWorld();const ab=MANI.abajo(C);for(const k of[0,1])if(!ab[k])B.sienta(dota('cis',k,'SSEI'),CIS.matrixWorld,'kodiak',1-k,0);}}
 B.escena=(t,dt,f)=>{tm_=t;B.cuadro();if(running){sombra(dt);MANI.pinta();tripula();if(f)f(dt);}else for(const m of MANI.L)m.g.visible=m.r.visible=m.b.visible=false;B.fin();};
@@ -5046,7 +5046,7 @@ const HID=window.HID={obj:objH,nom:nomH,emg:()=>SIN.ES.some(e=>!e.ctl&&!e.fin)||
  texto:l=>l>30.5?'2 mangueras de 2½" acopladas (200 pies)':'1 manguera de 2½" (100 pies)'};
 C13.sed=(x,z,CB,via)=>{if(CISC.C)CISC.C.hh=null;if(C13.w>MAX*.97)return null;if(HID.emg()||C13.vol)return HID.busca({x,z,hd:CISC.C?CISC.C.t.hd:0},'kodiak',via);let b=null,m=1e9;for(const i of[0,3,4,5]){const h=HYD[i],P=via(x,z,h.x,h.z);if(!P||!P.length)continue;const e=MANI.medir(fin(P),'kodiak',h);if(!(e<LM))continue;const l=largo(P)+e*1.5+hy(h.x-CB[0],h.z-CB[1])*1.3;if(l<m){m=l;b={h,P,q:0,t:0,l:e};}}return b;};
 /* 1: terminó y ya recogió la manguera */
-C13.carga=(k,t,dt)=>{const C=CISC.C;if(!k.t){k.l=MANI.medir(t,'kodiak',k.h);MANI.tiende(C,objH(k.h,t),{n:3,vel:1.15,ent:ENT});SIN.K.dic('Cisterna 13: cargando agua en '+nomH(k.h)+', '+HID.texto(k.l),'ok',['b_c_c13','b_hid']);}k.t+=dt;if(k.q==1){if(MANI.agua(C)&&MANI.busca(C))C13.w=Math.min(MAX,C13.w+65*dt);if(C13.w>=MAX||k.t>260||k.t>5&&!MANI.busca(C)){k.q=2;const m=MANI.busca(C);if(m&&C13.w>=MAX)m.opc.lleno=1;}}if(k.q==2&&!MANI.busca(C)){const v=C13.vol&&HID.emg()&&S.agua<S_AG*.97;C13.vol=0;if(v&&!S.cis){toast('Cisterna 13 llena: 2,500 galones. Vuelve a la emergencia','ok');S.apo=['agua'];S.apk='';S.cis=1;return false;}toast('Cisterna 13 llena: 2,500 galones. Regresa a la estación','ok');return true;}return false;};
+C13.carga=(k,t,dt)=>{const C=CISC.C;if(!k.t){k.l=MANI.medir(t,'kodiak',k.h);MANI.tiende(C,objH(k.h,t),{n:2,vel:1.25,ent:ENT});SIN.K.dic('Cisterna 13: cargando agua en '+nomH(k.h)+', '+HID.texto(k.l),'ok',['b_c_c13','b_hid']);}k.t+=dt;if(k.q==1){if(MANI.agua(C)&&MANI.busca(C))C13.w=Math.min(MAX,C13.w+65*dt);if(C13.w>=MAX||k.t>260||k.t>5&&!MANI.busca(C)){k.q=2;const m=MANI.busca(C);if(m&&C13.w>=MAX)m.opc.lleno=1;}}if(k.q==2&&!MANI.busca(C)){const v=C13.vol&&HID.emg()&&S.agua<S_AG*.97;C13.vol=0;if(v&&!S.cis){toast('Cisterna 13 llena: 2,500 galones. Vuelve a la emergencia','ok');S.apo=['agua'];S.apk='';S.cis=1;return false;}toast('Cisterna 13 llena: 2,500 galones. Regresa a la estación','ok');return true;}return false;};
 const S_AG=window.G&&G.SP?G.SP.AGUA:6100;
 /* ¿puede salir ya? no deja el hidrante casi vacía ni con la manguera puesta */
 C13.lib=C=>{if(!C.hh||!C.hh.q)return !(C.e=='casa'&&C.hh&&C13.w<MAX*.25);if(C.hh.q==1&&C13.w<MAX*.5)return false;if(C.hh.q==1)C.hh.q=2;return !MANI.busca(C);};
@@ -5055,7 +5055,7 @@ const b=document.createElement('button');b.id='bHid';$('U').appendChild(b);{cons
 const q13={u:'c13h',mod:'kodiak',t:c13};let hv=null,hx='';
 const hid=()=>{const k=[c13.x.toFixed(1),c13.z.toFixed(1),(c13.hd||0).toFixed(2)].join();if(k===hx)return hv;hx=k;hv=null;let m=LM;for(const h of HYD){if(hy(h.x-c13.x,h.z-c13.z)>LM+4||ocH(h))continue;const l=MANI.medir(c13,'kodiak',h);if(l<m){m=l;hv={h,l};}}return hv;},puede=()=>running&&!S.done&&!paused&&!c13.fuera&&(!window.B13||B13.resto()>1)&&Math.abs(c13.v||0)<.3&&(mo()==2&&PIE.V===c13&&(!red()||RED.cs===0)||mo()==1&&!red()&&hy(PIE.P.x-c13.x,PIE.P.z-c13.z)<7);
 const quitaH=()=>{MANI.suelta(q13);ll=null;hx='';};
-b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initA();vib(15);if(ll){quitaH();return toast('Cierran el hidrante y recogen la manguera: '+Math.round(C13.w/GAL)+' galones');}const h=puede()&&hid();if(h&&!MANI.busca(q13)){ll={h:h.h,l:h.l,t:0};MANI.tiende(q13,objH(h.h,c13),{n:3,vel:1.3,ent:ENT});toast('Los bomberos bajan '+HID.texto(h.l)+' hasta '+nomH(h.h),'ok');}});
+b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initA();vib(15);if(ll){quitaH();return toast('Cierran el hidrante y recogen la manguera: '+Math.round(C13.w/GAL)+' galones');}const h=puede()&&hid();if(h&&!MANI.busca(q13)){ll={h:h.h,l:h.l,t:0};MANI.tiende(q13,objH(h.h,c13),{n:2,vel:1.4,ent:ENT});toast('Los bomberos bajan '+HID.texto(h.l)+' hasta '+nomH(h.h),'ok');}});
 function carga13(dt){if(ll){if(Math.abs(c13.v||0)>.5||c13.fuera||!MANI.busca(q13)){ll=null;hx='';MANI.quita(q13);toast('Se movió con la manguera conectada: carga suspendida','bad');beep(300,.25);}else if(MANI.agua(q13)){if(!ll.a){ll.a=1;toast('Hidrante abierto: cargando la cisterna 13','ok');}C13.w=Math.min(MAX,C13.w+65*dt);if(C13.w>=MAX){const m=MANI.busca(q13);if(m)m.opc.lleno=1;quitaH();toast('Cisterna 13 llena: 2,500 galones','ok');beep(700,.2);}}}
  if((av-=dt)<=0){av=.25;const h=ll||(puede()&&C13.w<MAX-20&&!MANI.busca(q13)?hid():null);b.classList.toggle('on',!!h);if(h){const t=(ll?ll.a?'DESCONECTAR':'TENDIENDO MANGUERA':'CARGAR AGUA')+'<small>'+(h.h===HYD[0]?'Estación':'Hidrante '+h.h.n)+' · '+(ll&&ll.a?Math.round(C13.w/GAL).toLocaleString('en-US')+' de 2,500 gal':(h.l>30.5?'2 mangueras':'1 manguera')+' de 100 pies')+'</small>';if(b.innerHTML!==t)b.innerHTML=t;}}}
 window.MOV={get pe(){return pe;},get ll(){return ll;},calc,M};})();
@@ -5361,7 +5361,7 @@ let T_=0;
 const enCasa=()=>hy(am.x-am.x0,am.z-am.z0)<1.6,parada=()=>!am.fuera&&Math.abs(am.v||0)<.25,foco=()=>{let b=null;for(const c of F_)if(c.k!='pasto'&&(!b||c.f>b.f))b=c;return b;};
 function ambula(dt){AM.t-=dt;if(AM.t>0)return;AM.t=1;const c=foco(),q=UNIX.Q[iA],her=mo()==1&&(L.le||L.v<70),yo=!red()||(c?RED.anf:her);if(c)AM.n=(AM.n||0)+1;else AM.n=0;
  if(AM.q&&q&&q.ord!==AM.q){AM.q=null;AM.mio=0;AM.man=1;}/* usted le dio otra orden */if(!c&&!her){AM.man=0;if(AM.mio&&!L.at&&!enCasa()&&(AM.fin=(AM.fin||0)+1)>25){AM.fin=0;AM.x=null;if(!UNIX.trab(am)&&!(q&&q.e==4)){/* sin paso varias veces y nadie la ve: vuelve a su puesto */if(!red()&&(AM.nr=(AM.nr||0)+1)>3&&hy(cam.position.x-am.x,cam.position.z-am.z)>140){AM.nr=0;AM.mio=0;AM.q=null;delete UNIX.Q[iA];Object.assign(am,{x:am.x0,z:am.z0,hd:am.h0,v:0,mv:0,en:0});PIE.posa(am);return;}UNIX.orden('reg',[iA],'',0);const w=UNIX.Q[iA];AM.q=w?w.ord:null;}}if(enCasa())AM.mio=AM.nr=0;return;}AM.fin=0;
- if(!yo||AM.man||UNIX.trab(am)||mo()==2&&PIE.V===am)return;if(c&&AM.n<14&&!her)return;/* deja salir primero a los camiones */
+ if(!yo||AM.man||UNIX.trab(am)||mo()==2&&PIE.V===am)return;if(c&&AM.n<26&&!her)return;/* deja salir primero a los camiones */
  const g=c?{x:c.x,z:c.z,d:PIES}:{x:P.x,z:P.z,d:11},D=hy(am.x-g.x,am.z-g.z);if(AM.x&&q&&q.e==20&&hy(AM.x.x-g.x,AM.x.z-g.z)<(c?30:22)&&AM.x.d==g.d)return;
  if(AM.x&&q&&q.e==22&&!(/^Sin/.test(q.msg||'')&&D>g.d+35)&&(c?AM.x.d==g.d&&hy(AM.x.x-g.x,AM.x.z-g.z)<30:D<26))return;if(AM.re>0&&(AM.re-=1)>0)return;if(!c&&D<12)return;AM.re=6;const r=UNIX.va(iA,g.x,g.z,g.d,c?'en camino, me ubico a 200 pies del incendio':'en camino a atender al lesionado');if(r){AM.q=r.ord;AM.x=g;AM.mio=1;}}
 /* ---------- paramédico ---------- */
@@ -5426,13 +5426,49 @@ const gente=()=>{const L=[];for(let i=0;i<13;i++){const p=RED.pos(i);if(p&&i!=RE
 const s0=step;step=function(dt){if(!red()){if(N.on)pon(0,0);return s0(dt);}if(N.si())manda(dt);s0(dt);if(N.on){if(N.si())publica(dt);hidrantes(dt);}};
 /* cada partida empieza sin NPC; si el anfitrión los tenía, los vuelve a pedir */
 const b0=bahia;bahia=function(u){const o=N.on;b0(u);N.on=0;ult={};uls={};uh={};for(const k in RH)delete RH[k];if(window.RED&&RED.on){if(o&&quiero&&RED.anf)setTimeout(()=>{if(red()&&RED.con&&!N.on){RED.manda('npc','1');pon(1);}},1800);}else quiero=0;pinta();};
-/* ---------- se ven sentados en las plazas libres ---------- */
-const M0=new T3.Matrix4(),BX_=u=>K.BX(+u);{const p0=MANI.pinta;MANI.pinta=function(){const r=p0.apply(this,arguments);if(!N.on||!red()||!running)return r;const y=PIE.mo==1?PIE.P:PIE.mo==2?PIE.V:S;
- for(const u of TR_){const t=ps(u),mio=+u==PIE.TA;if(hy(t.x-cam.position.x,t.z-cam.position.z)>160)continue;if(mio&&PIE.mo==0&&!ASIENTO.i&&cm!=3)continue;let m;if(mio){m=(PIE.mo?TK:BD).matrixWorld;}else m=T[u].m||M0.makeRotationY(-T[u].hd).setPosition(T[u].x,alt(T[u].x,T[u].z)+.06,T[u].z);
-  let ab={};for(const k of['h'+u,'n'+u,...(mio?['hyo']:[])]){const g=MANI.busca({u:k});if(g&&g.sit){const a=MANI.abajo({u:k});g.sit.forEach((s,i)=>{if(a[i])ab[s]=1;});}}for(const k of[0,1,2])if(N.vac(u,k)&&!ab[k])BOMB.sienta(MANI.dota('t'+u,k,'SSEI'),m,'vim',k,0);}return r;};}
 N.pon=pon;})();
 /* un fallo de sonido nunca debe detener el juego */
 {const a0=audio;let n=0;audio=function(t){try{a0(t);}catch(e){if(n++<3)console.warn('sonido',e&&e.message);}};}
+</script>
+<script>/* ================= DOTACIÓN EN LA ESTACIÓN =================
+   Los tres bomberos de cada unidad caminan cerca de la estación mientras su camión está guardado. Cuando sale, corren, suben y se van; al regresar, bajan.
+   En la plaza que ocupa un jugador no hay nadie. En línea solo aparecen con el botón de NPC; cada teléfono los mueve por su cuenta porque son de ambiente. */
+(()=>{const T=PIE.T,K=SIN.K,U=SIN.U,B=BOMB,hy=Math.hypot,PI=Math.PI,an=a=>Math.atan2(Math.sin(a),Math.cos(a)),TR=[2,3,4],red=()=>!!(window.RED&&RED.on&&RED.jug),act=()=>!red()||!!(window.NPC&&NPC.on),ps=u=>+u==PIE.TA?S:T[u],enB=u=>hy(ps(u).x-K.BX(+u),ps(u).z-K.ZB)<2.5;
+const vac=(u,k)=>red()?NPC.vac(u,k):!(PIE.mo==0&&+u==PIE.TA&&ASIENTO.i==k);
+const A=[];for(const u of TR)for(const k of[0,1,2])A.push({u,k,x:0,z:0,hd:0,e:'dentro',s:{},P:[],w:0,v:0,n:A.length,t:0});
+/* ¿su camión está por salir, en marcha o con alguien a bordo? */
+/* suena la alerta (1, 2 o 3): corren todos y esperan a bordo hasta que se controle */
+const alerta=()=>!!(window.PRO&&PRO.on)||(red()?RED.EM.some(e=>e&&!e.ctl):SIN.ES.some(e=>!e.ctl)||typeof urgT=='function'&&urgT());let AL=0,tA=0;
+const sale=u=>AL||!!U[u]||!enB(u)||Math.abs(ps(u).v||0)>.3||PIE.mo==0&&+u==PIE.TA||red()&&(RED.asi('t'+u,0)!==null||!RED.anf&&!!(T[u].st&&T[u].st.prio)&&+u!=PIE.TA);
+const puerta=(u,k)=>{const t=ps(u),s=k&1?1:-1,c=Math.cos(t.hd),n=Math.sin(t.hd),z=s*1.75;return[t.x+2.7*c-z*n,t.z+2.7*n+z*c,t.hd-s*PI/2];};
+const libre=(x,z)=>PIE.fP(x,z)<=0,recto=(a,b)=>{const l=hy(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l/.5);for(let i=1;i<=n;i++)if(!libre(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true;};
+/* frente y costados de la estación; casi siempre cerca del edificio, fuera del paso de los camiones */
+const X0=K.OX-34,X1=K.OX+58;function sitio(){for(let i=0;i<30;i++){const x=X0+Math.random()*(X1-X0),z=K.ZR-17+Math.pow(Math.random(),1.4)*23;if(libre(x,z)&&libre(x+.5,z)&&libre(x,z+.5))return[x,z];}return[K.SV[0]-14,K.ZR-3];}
+function ruta(a,b){try{const V=TR.map(u=>[ps(u),MANI.medida('vim')]),P=MANI.camino([a.x,a.z],b,V);return P.slice(1);}catch(e){return[b];}}
+function paseo(a){/* de vez en cuando va a conversar con un compañero */if(Math.random()<.4){const o=A.filter(q=>q!==a&&q.e=='libre'&&!q.P.length&&q.w>3&&hy(q.x-a.x,q.z-a.z)<30);if(o.length){const q=o[Math.random()*o.length|0],g=Math.random()*6.28;for(let i=0;i<8;i++){const h=g+i*.8,b=[q.x+Math.cos(h)*1.25,q.z+Math.sin(h)*1.25];if(libre(b[0],b[1])&&recto([a.x,a.z],b)){a.P=[b];a.c=q;q.w=Math.max(q.w,16);return;}}}}
+ a.c=null;for(let i=0;i<10;i++){const b=sitio(),d=hy(b[0]-a.x,b[1]-a.z);if(d>3&&d<34&&recto([a.x,a.z],b)){a.P=[b];return;}}}
+function anda(a,v,dt){const b=a.P[0];if(!b)return true;const d=hy(b[0]-a.x,b[1]-a.z),l=v*dt;if(d<=l+.02){a.x=b[0];a.z=b[1];a.P.shift();return!a.P.length;}const h=Math.atan2(b[1]-a.z,b[0]-a.x);a.hd=an(a.hd+clamp(an(h-a.hd),-dt*6,dt*6));a.x+=(b[0]-a.x)/d*l;a.z+=(b[1]-a.z)/d*l;return false;}
+const VP=new Map();let MV=[],tM=0;function veh(dt){/* lo que viene en marcha cerca de la estación */MV=[];const m=(o,x,z)=>{const p=VP.get(o);VP.set(o,[x,z]);if(p&&hy(x-p[0],z-p[1])>.9*dt&&Math.abs(x-K.OX-10)<70&&Math.abs(z-K.ZR)<45)MV.push([x,z,(x-p[0])/dt,(z-p[1])/dt]);};for(const u of TR)m('t'+u,ps(u).x,ps(u).z);for(const c of PIE.CAR)if(!c.fuera)m(c,c.x,c.z);for(const q of CMB.R)if(q.e&&q.e!='w')m(q,q.t.x,q.t.z);}
+function paso(a,dt){const s=sale(a.u),t=ps(a.u);a.t+=dt;if(!vac(a.u,a.k)){a.e='dentro';a.P=[];a.j=1;return;}if(a.j){/* el jugador dejó esa plaza: vuelve su bombero */a.j=0;a.t=0;}
+ if(a.e=='dentro'){if(s)a.t=0;else if(a.t>1.6+a.k*1.7){const p=puerta(a.u,a.k);if(libre(p[0],p[1])||1){a.x=p[0];a.z=p[1];a.hd=p[2]+PI;a.e='libre';a.w=.6;a.P=[];a.s={};}}return;}
+ if(s){/* a su unidad, corriendo */if(!enB(a.u)||a.e=='va'&&a.t>11){a.e='dentro';a.P=[];a.t=0;return;}const p=puerta(a.u,a.k);if(a.e!='va'){a.e='va';a.t=0;a.c=null;a.P=ruta(a,[p[0],p[1]]);}if(anda(a,3.9,dt)||hy(a.x-p[0],a.z-p[1])<.5){a.e='dentro';a.P=[];a.t=0;}return;}
+ if(a.e=='va'){a.e='libre';a.P=[];a.w=1;}
+ /* se aparta de lo que viene en marcha */for(const q of MV){const x=a.x-q[0],z=a.z-q[1],v=hy(q[2],q[3]),f=(x*q[2]+z*q[3])/v,l=(-x*q[3]+z*q[2])/v;if(f>-4&&f<5+v*1.6&&Math.abs(l)<2.6){const g=(l<0?-1:1)*3*dt,nx=a.x-q[3]/v*g,nz=a.z+q[2]/v*g;if(libre(nx,nz)){a.x=nx;a.z=nz;a.P=[];a.w=1.5;return;}}}
+ if(a.P.length){if(anda(a,1.15+.05*a.k,dt))a.w=5+Math.random()*18;}else{if(a.c&&a.c.e=='libre')a.hd=an(a.hd+clamp(an(Math.atan2(a.c.z-a.z,a.c.x-a.x)-a.hd),-dt*3,dt*3));if((a.w-=dt)<=0)paseo(a);}}
+/* la unidad espera a que su gente suba, unos segundos */
+function espera(dt){for(const u in U){const q=U[u];if(!(q.e==0||q.e==20)||!enB(u)||red()&&!NPC.sim('t'+u))continue;if((q.ro=(q.ro||0)+dt)<10&&A.some(a=>a.u==u&&vac(a.u,a.k)&&a.e!='dentro'))q.w=Math.max(q.w,.4);}}
+/* ---------- en el hidrante: si usted sube a una unidad que ya está cargando, sigue la misma maniobra sin el bombero de su puesto ---------- */
+function relevo(){for(const u of TR){const m=MANI.busca({u:'h'+u});if(!m||!m.sit)continue;const yo=PIE.mo==0&&+u==PIE.TA,t=m.t,h=HYD.find(h=>hy(h.x-m.o.x,h.z-m.o.z)<.5);if(!U[u]){MANI.quita({u:'h'+u});if(yo&&!m.re&&h&&S.agua<6090&&!(red()&&!NPC.on)){S.park=1;S._hq=h;S.hyd=1;const d=ESTF.dota(u,1);if(d.sit&&!MANI.busca({u:'hyo'}))MANI.tiende({u:'hyo',mod:'vim',t:S},HID.obj(h,S),Object.assign({vel:1.35,ent:[1,.95,1.24],t},d));}}
+  else if(yo&&!m.re&&m.sit.includes(ASIENTO.i)){const d=ESTF.dota(u,1);if(d.sit&&h)MANI.tiende(m.qr,HID.obj(h,S),Object.assign({vel:m.opc.vel,ent:[1,.95,1.24],t},d));}}}
+const s0=step;step=function(dt){if(!running)return s0(dt);if(act())espera(dt);s0(dt);if(!running)return;relevo();if(!act())return;if((tA-=dt)<=0){tA=.3;AL=alerta()?1:0;}veh(dt);for(const a of A)paso(a,dt);};
+const b0=bahia;bahia=function(u){b0(u);VP.clear();AL=0;tA=.5;for(const a of A){a.P=[];a.s={};a.c=null;a.j=0;a.t=0;if(+a.u==PIE.TA){a.e='dentro';continue;}const q=sitio();Object.assign(a,{x:q[0],z:q[1],hd:Math.random()*6.28,e:'libre',w:Math.random()*9});}};
+/* ---------- dibujo ---------- */
+const M0=new THREE.Matrix4(),DO={};const dota=(u,k)=>DO[u+'_'+k]||(DO[u+'_'+k]=MANI.dota('t'+u,k,'SSEI'));let dt_=.016;const w0=world;world=function(t,dt){dt_=paused&&!red()?0:dt;w0(t,dt);};
+const p0=MANI.pinta;MANI.pinta=function(){const r=p0.apply(this,arguments);if(!running||!act())return r;
+ for(const a of A){if(a.e=='dentro'||hy(a.x-cam.position.x,a.z-cam.position.z)>150)continue;B.marcha(a.s,a.x,a.z,a.hd,dt_);B.apie(dota(a.u,a.k),a.s,a.x,alt(a.x,a.z),a.z,a.hd,a.n+2,null,{});}
+ for(const u of TR){const t=ps(u),mio=+u==PIE.TA;if(hy(t.x-cam.position.x,t.z-cam.position.z)>160||mio&&PIE.mo==0&&!ASIENTO.i&&cm!=3)continue;const D=A.filter(a=>a.u==u&&a.e=='dentro'&&vac(u,a.k));if(!D.length)continue;const m=mio?(PIE.mo?TK:BD).matrixWorld:T[u].m||M0.makeRotationY(-T[u].hd).setPosition(T[u].x,alt(T[u].x,T[u].z)+.06,T[u].z),ab={};
+  for(const k of['h'+u,'n'+u].concat(mio?['hyo']:[])){const g=MANI.busca({u:k});if(g&&g.sit){const q=MANI.abajo({u:k});g.sit.forEach((s,i)=>{if(q[i])ab[s]=1;});}}for(const a of D)if(!ab[a.k])B.sienta(dota(u,a.k),m,'vim',a.k,0);}return r;};
+window.ROL={A,sale,dentro:(u,k)=>A.find(a=>a.u==u&&a.k==k).e=='dentro'};})();
 </script>
 <script>/* ================= SALAS EN LÍNEA (hasta 13 bomberos) =================
    Firebase Realtime Database, plan gratuito. Todo va por número de puesto en la sala (0-12) para gastar pocos datos.
